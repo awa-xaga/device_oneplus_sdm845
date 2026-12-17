@@ -33,6 +33,10 @@ android/abi_gki_aarch64_sdm845
 # Build platform-drivers and all QTI vendor modules in dependency order
 EXT_MODULES_MAKEFILE=${ROOT_DIR}/vendor/qcom/opensource/platform-drivers/ext_modules.mk
 
+# Pin the hardware-verified first-stage module load list so builds do not
+# blindly load every built .ko into ramdisk.
+MODULES_LIST=${ROOT_DIR}/device/oneplus/sdm845/modules.load
+
 # Standalone device-tree build (physical DTBO partition is erased)
 DTSTREE_DIR=vendor/qcom/proprietary/kernel-devicetree
 PLATFORM_INC_DIR=vendor/qcom/opensource/platform-drivers/include
@@ -65,6 +69,7 @@ function build_sdm845_standalone_dt() {
       fi
     fi
   done
+  cp -a "${MODULES_LIST}" "${DIST_DIR}/modules.load"
 }
 
 function pack_sdm845_boot_img() {
