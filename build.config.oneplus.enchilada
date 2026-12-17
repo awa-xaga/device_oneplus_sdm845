@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: GPL-2.0-only
+#
+# kernel_platform/build/kernel/build.sh configuration for OnePlus 6 (enchilada).
+
+SDM845_DEVICE=enchilada
+SDM845_DTB_BASENAME=sdm845-oneplus-enchilada
+
+. ${ROOT_DIR}/device/oneplus/sdm845/build.config.oneplus.sdm845

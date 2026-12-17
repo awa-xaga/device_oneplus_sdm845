@@ -1,0 +1,110 @@
+# SPDX-License-Identifier: GPL-2.0-only
+#
+# Common kernel_platform/build/kernel/build.sh configuration for OnePlus SDM845
+# (OnePlus 6 / enchilada & OnePlus 6T / fajita).
+#
+# Prefer invoking a device wrapper config:
+#   BUILD_CONFIG=device/oneplus/sdm845/build.config.oneplus.fajita \
+#     ./build/kernel/build.sh
+#   BUILD_CONFIG=device/oneplus/sdm845/build.config.oneplus.enchilada \
+#     ./build/kernel/build.sh
+#
+# Optional environment variables:
+#   SDM845_DEVICE=fajita|enchilada  Target device (default: fajita)
+#   SDM845_GPU=legacy|native        GPU stack selection (default: legacy)
+#   SDM845_BASE_BOOT_IMG=<path>     If set (or legacy FAJITA_BASE_BOOT_IMG),
+#                                   pack a 64 MiB appended-DTB boot.img into
+#                                   ${DIST_DIR}/boot.img using its ramdisk
+#                                   and mkbootimg parameters.
+
+SDM845_DEVICE="${SDM845_DEVICE:-fajita}"
+SDM845_DTB_BASENAME="${SDM845_DTB_BASENAME:-sdm845-oneplus-${SDM845_DEVICE}}"
+
+KERNEL_DIR=common
+. ${ROOT_DIR}/${KERNEL_DIR}/build.config.gki.aarch64
+
+# OnePlus SDM845 has no system_dlkm / vendor_boot / vendor_dlkm partitions
+BUILD_SYSTEM_DLKM=
+
+ADDITIONAL_KMI_SYMBOL_LISTS="${ADDITIONAL_KMI_SYMBOL_LISTS}
+android/abi_gki_aarch64_sdm845
+"
+
+# Build platform-drivers and all QTI vendor modules in dependency order
+EXT_MODULES_MAKEFILE=${ROOT_DIR}/vendor/qcom/opensource/platform-drivers/ext_modules.mk
+
+# Standalone device-tree build (physical DTBO partition is erased)
+DTSTREE_DIR=vendor/qcom/proprietary/kernel-devicetree
+PLATFORM_INC_DIR=vendor/qcom/opensource/platform-drivers/include
+CAMERA_INC_DIR=vendor/qcom/opensource/camera-kernel
+
+EXTRA_CMDS="${EXTRA_CMDS:+${EXTRA_CMDS} && }build_sdm845_standalone_dt && pack_sdm845_boot_img"
+
+function build_sdm845_standalone_dt() {
+  local dt_out="${OUT_DIR}/dtstree"
+  local fdtoverlay="${OUT_DIR}/scripts/dtc/fdtoverlay"
+  rm -rf "${dt_out}"
+  mkdir -p "${dt_out}/qcom"
+  cp -a "${ROOT_DIR}/${DTSTREE_DIR}/Makefile" "${dt_out}/Makefile"
+  cp -a "${ROOT_DIR}/${DTSTREE_DIR}/qcom/Makefile" "${dt_out}/qcom/Makefile"
+  cp -a "${ROOT_DIR}/${DTSTREE_DIR}/qcom/"*.dts* "${dt_out}/qcom/"
+  make -C "${ROOT_DIR}/${KERNEL_DIR}" O="${OUT_DIR}" ARCH=arm64 LLVM=1 \
+    dtstree="${dt_out}" \
+    DTC_INCLUDE="${ROOT_DIR}/${PLATFORM_INC_DIR}/platform ${ROOT_DIR}/${PLATFORM_INC_DIR} ${ROOT_DIR}/${KERNEL_DIR}/scripts/dtc/include-prefixes ${ROOT_DIR}/${CAMERA_INC_DIR}" \
+    dtbs
+  for dev in enchilada fajita; do
+    local base="sdm845-oneplus-${dev}"
+    if [ -f "${dt_out}/qcom/${base}.dtb" ]; then
+      cp -a "${dt_out}/qcom/${base}.dtb" "${DIST_DIR}/"
+      if [ -f "${dt_out}/qcom/${base}-overlay.dtbo" ]; then
+        cp -a "${dt_out}/qcom/${base}-overlay.dtbo" "${DIST_DIR}/"
+        "${fdtoverlay}" \
+          -i "${dt_out}/qcom/${base}.dtb" \
+          -o "${DIST_DIR}/${base}-merged.dtb" \
+          "${dt_out}/qcom/${base}-overlay.dtbo"
+      fi
+    fi
+  done
+}
+
+function pack_sdm845_boot_img() {
+  local base_img="${SDM845_BASE_BOOT_IMG:-${FAJITA_BASE_BOOT_IMG:-}}"
+  if [ -z "${base_img}" ]; then
+    echo "SDM845_BASE_BOOT_IMG not set; skipping 64 MiB ${SDM845_DEVICE} boot.img packing."
+    return 0
+  fi
+  local dtb="${DIST_DIR}/${SDM845_DTB_BASENAME}-merged.dtb"
+  if [ ! -f "${dtb}" ]; then
+    dtb="${DIST_DIR}/${SDM845_DTB_BASENAME}.dtb"
+  fi
+  local unpack="${ROOT_DIR}/tools/mkbootimg/unpack_bootimg.py"
+  local mkboot="${ROOT_DIR}/tools/mkbootimg/mkbootimg.py"
+  local work="${OUT_DIR}/${SDM845_DEVICE}-boot-pack"
+  rm -rf "${work}"
+  mkdir -p "${work}/base"
+  python3 "${unpack}" --boot_img "${base_img}" --out "${work}/base" >/dev/null
+  cat "${OUT_DIR}/arch/arm64/boot/Image.gz" "${dtb}" > "${work}/Image.gz-dtb"
+  local args
+  args=$(python3 "${unpack}" --boot_img "${base_img}" --out "${work}/base" --format=mkbootimg)
+  eval "set -- ${args}"
+  local new_args=()
+  while [ $# -gt 0 ]; do
+    if [ "$1" = "--kernel" ]; then
+      new_args+=("--kernel" "${work}/Image.gz-dtb")
+      shift 2
+    else
+      new_args+=("$1")
+      shift
+    fi
+  done
+  python3 "${mkboot}" "${new_args[@]}" -o "${DIST_DIR}/boot.img"
+  local size
+  size=$(stat -c%s "${DIST_DIR}/boot.img")
+  if [ "${size}" -gt 67108864 ]; then
+    echo "ERROR: boot.img exceeds 64 MiB (${size} bytes)" >&2
+    return 1
+  fi
+  truncate -s 67108864 "${DIST_DIR}/boot.img"
+  sha256sum "${DIST_DIR}/boot.img" > "${DIST_DIR}/boot.img.sha256"
+  echo "Packed 64 MiB ${SDM845_DEVICE} boot.img (${dtb}): $(cat "${DIST_DIR}/boot.img.sha256")"
+}
