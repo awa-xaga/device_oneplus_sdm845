@@ -25,6 +25,7 @@ kernel/drivers/regulator/qcom-rpmh-regulator.ko
 kernel/drivers/interconnect/qcom/icc-debug.ko
 kernel/drivers/interconnect/qcom/icc-bcm-voter.ko
 kernel/drivers/soc/qcom/socinfo.ko
+kernel/drivers/soc/qcom/project_info.ko
 kernel/drivers/interconnect/qcom/icc-rpmh.ko
 kernel/drivers/interconnect/qcom/qnoc-sdm845.ko
 kernel/drivers/i2c/busses/i2c-msm-geni.ko
@@ -56,6 +57,7 @@ kernel/drivers/clk/qcom/gpucc-sdm845.ko
 kernel/drivers/soc/qcom/llcc-qcom.ko
 kernel/drivers/soc/qcom/qcom_va_minidump.ko
 kernel/drivers/oneplus/msm_drm_notify.ko
+kernel/drivers/oneplus/boot_mode.ko
 kernel/extra/msm_drm.ko
 kernel/drivers/soc/qcom/mdt_loader.ko
 kernel/drivers/soc/qcom/qcom_aoss.ko
@@ -89,6 +91,10 @@ kernel/drivers/cpufreq/qcom-cpufreq-hw.ko
 kernel/drivers/power/reset/syscon-reboot-mode.ko
 kernel/drivers/uio/msm_sharedmem/msm_sharedmem.ko
 kernel/drivers/rtc/rtc-pm8xxx.ko
+kernel/drivers/input/fingerprint/fingerprint_detect.ko
+kernel/drivers/input/fingerprint/fpc/fpc1020_tee.ko
+kernel/drivers/input/fingerprint/goodix/goodix_fp.ko
+kernel/drivers/input/fingerprint/silead/silead_fp_platform.ko
 kernel/drivers/dma/qcom/bam_dma.ko
 kernel/drivers/slimbus/slimbus.ko
 kernel/drivers/base/regmap/regmap-slimbus.ko
