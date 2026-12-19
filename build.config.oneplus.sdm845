@@ -40,6 +40,7 @@ MODULES_LIST=${ROOT_DIR}/device/oneplus/sdm845/modules.load
 # Standalone device-tree build (physical DTBO partition is erased)
 DTSTREE_DIR=vendor/qcom/proprietary/kernel-devicetree
 PLATFORM_INC_DIR=vendor/qcom/opensource/platform-drivers/include
+VIDEO_INC_DIR=vendor/qcom/opensource/video-drivers-legacy/include
 CAMERA_INC_DIR=vendor/qcom/opensource/camera-kernel
 
 EXTRA_CMDS="${EXTRA_CMDS:+${EXTRA_CMDS} && }build_sdm845_standalone_dt && pack_sdm845_boot_img"
@@ -54,7 +55,7 @@ function build_sdm845_standalone_dt() {
   cp -a "${ROOT_DIR}/${DTSTREE_DIR}/qcom/"*.dts* "${dt_out}/qcom/"
   make -C "${ROOT_DIR}/${KERNEL_DIR}" O="${OUT_DIR}" ARCH=arm64 LLVM=1 \
     dtstree="${dt_out}" \
-    DTC_INCLUDE="${ROOT_DIR}/${PLATFORM_INC_DIR}/platform ${ROOT_DIR}/${PLATFORM_INC_DIR} ${ROOT_DIR}/${KERNEL_DIR}/scripts/dtc/include-prefixes ${ROOT_DIR}/${CAMERA_INC_DIR}" \
+    DTC_INCLUDE="${ROOT_DIR}/${PLATFORM_INC_DIR}/platform ${ROOT_DIR}/${PLATFORM_INC_DIR} ${ROOT_DIR}/${KERNEL_DIR}/scripts/dtc/include-prefixes ${ROOT_DIR}/${VIDEO_INC_DIR} ${ROOT_DIR}/${CAMERA_INC_DIR}" \
     dtbs
   for dev in enchilada fajita; do
     local base="sdm845-oneplus-${dev}"
