@@ -43,6 +43,10 @@ kernel/drivers/scsi/ufs/ufs_qcom.ko
 kernel/drivers/nvmem/nvmem_qfprom.ko
 kernel/drivers/phy/qualcomm/phy-qcom-qusb2.ko
 kernel/drivers/iio/adc/qcom-rradc.ko
+kernel/drivers/oneplus/msm_drm_notify.ko
+kernel/drivers/oneplus/boot_mode.ko
+kernel/drivers/power/supply/qcom/oneplus_fastchg.ko
+kernel/drivers/power/supply/qcom/op_dash_adapter.ko
 kernel/drivers/power/supply/qcom/qpnp-smb2-main.ko
 kernel/drivers/usb/pd/usbpd.ko
 kernel/drivers/usb/pd/qpnp-pdphy.ko
@@ -56,8 +60,6 @@ kernel/drivers/clk/qcom/dispcc-sdm845.ko
 kernel/drivers/clk/qcom/gpucc-sdm845.ko
 kernel/drivers/soc/qcom/llcc-qcom.ko
 kernel/drivers/soc/qcom/qcom_va_minidump.ko
-kernel/drivers/oneplus/msm_drm_notify.ko
-kernel/drivers/oneplus/boot_mode.ko
 kernel/extra/msm_drm.ko
 kernel/drivers/soc/qcom/mdt_loader.ko
 kernel/drivers/soc/qcom/qcom_aoss.ko
@@ -85,6 +87,7 @@ kernel/drivers/remoteproc/qcom_q6v5_pas.ko
 kernel/drivers/input/rmi4/rmi_core.ko
 kernel/drivers/input/rmi4/rmi_i2c.ko
 kernel/drivers/power/supply/qcom/qpnp-fg-gen3-main.ko
+kernel/drivers/power/supply/qcom/bq27541_fuelgauger.ko
 kernel/drivers/interconnect/qcom/icc-osm-l3.ko
 kernel/drivers/thermal/qcom/msm_lmh_dcvs.ko
 kernel/drivers/cpufreq/qcom-cpufreq-hw.ko
