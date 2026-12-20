@@ -108,6 +108,7 @@ kernel/sound/soc/codecs/snd-soc-max98927.ko
 kernel/sound/soc/codecs/snd-soc-tfa98xx.ko
 kernel/drivers/soc/qcom/fsa4480-i2c.ko
 extra/audio-kernel-legacy/snd_event_dlkm.ko
+extra/audio-kernel-legacy/pinctrl_wcd_dlkm.ko
 extra/audio-kernel-legacy/q6_pdr_dlkm.ko
 extra/audio-kernel-legacy/q6_notifier_dlkm.ko
 extra/audio-kernel-legacy/apr_dlkm.ko
@@ -119,7 +120,6 @@ extra/audio-kernel-legacy/swr_dlkm.ko
 extra/audio-kernel-legacy/swr_ctrl_dlkm.ko
 extra/audio-kernel-legacy/wcd934x_dlkm.ko
 extra/audio-kernel-legacy/stub_dlkm.ko
-extra/audio-kernel-legacy/pinctrl_wcd_dlkm.ko
 extra/audio-kernel-legacy/wsa881x_dlkm.ko
 extra/audio-kernel-legacy/machine_dlkm.ko
 extra/audio-kernel-legacy/platform_dlkm.ko
