@@ -41,7 +41,7 @@ MODULES_LIST=${ROOT_DIR}/device/oneplus/sdm845/modules.load
 DTSTREE_DIR=vendor/qcom/proprietary/kernel-devicetree
 PLATFORM_INC_DIR=vendor/qcom/opensource/platform-drivers/include
 VIDEO_INC_DIR=vendor/qcom/opensource/video-drivers-legacy/include
-CAMERA_INC_DIR=vendor/qcom/opensource/camera-kernel
+CAMERA_INC_DIR=vendor/qcom/opensource/camera-kernel-legacy
 
 EXTRA_CMDS="${EXTRA_CMDS:+${EXTRA_CMDS} && }build_sdm845_standalone_dt && pack_sdm845_boot_img"
 
