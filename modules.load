@@ -88,6 +88,7 @@ kernel/drivers/remoteproc/qcom_sysmon.ko
 kernel/drivers/remoteproc/qcom_q6v5.ko
 kernel/drivers/remoteproc/qcom_q6v5_pas.ko
 extra/platform-drivers/drivers/soc/qcom/sensors_ssc.ko
+extra/platform-drivers/drivers/extcon/tri_state_key.ko
 kernel/drivers/input/rmi4/rmi_core.ko
 kernel/drivers/input/rmi4/rmi_i2c.ko
 kernel/drivers/power/supply/qcom/qpnp-fg-gen3-main.ko
