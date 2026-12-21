@@ -21,6 +21,7 @@ kernel/drivers/soc/qcom/rpmhpd.ko
 kernel/drivers/clk/qcom/gdsc-regulator.ko
 kernel/drivers/clk/qcom/clk-qcom.ko
 kernel/drivers/clk/qcom/gcc-sdm845.ko
+kernel/drivers/clk/qcom/camcc-sdm845.ko
 kernel/drivers/regulator/qcom-rpmh-regulator.ko
 kernel/drivers/interconnect/qcom/icc-debug.ko
 kernel/drivers/interconnect/qcom/icc-bcm-voter.ko
@@ -64,6 +65,8 @@ kernel/extra/msm_drm.ko
 kernel/drivers/soc/qcom/mdt_loader.ko
 kernel/drivers/soc/qcom/qcom_aoss.ko
 kernel/drivers/soc/qcom/cx_ipeak.ko
+kernel/drivers/leds/leds-qpnp-flash-v2.ko
+extra/camera-kernel/camera.ko
 kernel/extra/msm_kgsl_core_legacy.ko
 kernel/extra/msm_adreno_legacy.ko
 kernel/drivers/mailbox/qcom-apcs-ipc-mailbox.ko
