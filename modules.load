@@ -56,6 +56,8 @@ kernel/drivers/iommu/msm_dma_iommu_mapping.ko
 kernel/drivers/soc/qcom/mem_buf/mem_buf_dev.ko
 kernel/drivers/dma-buf/heaps/qcom_dma_heaps.ko
 kernel/drivers/dma-buf/ion-legacy-compat.ko
+kernel/mm/zsmalloc.ko
+kernel/drivers/block/zram/zram.ko
 kernel/extra/qseecom_dlkm.ko
 kernel/drivers/scsi/sg.ko
 kernel/drivers/clk/qcom/dispcc-sdm845.ko
