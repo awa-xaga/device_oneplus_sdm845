@@ -11,7 +11,7 @@
 #
 # Optional environment variables:
 #   SDM845_DEVICE=fajita|enchilada  Target device (default: fajita)
-#   SDM845_GPU=legacy|native        GPU stack selection (default: legacy)
+#   SDM845_GPU=legacy|native        GPU stack selection (default: native)
 #   SDM845_BASE_BOOT_IMG=<path>     If set (or legacy FAJITA_BASE_BOOT_IMG),
 #                                   pack a 64 MiB appended-DTB boot.img into
 #                                   ${DIST_DIR}/boot.img using its ramdisk

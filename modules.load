@@ -71,8 +71,7 @@ kernel/drivers/pwm/pwm-qti-lpg.ko
 kernel/drivers/leds/leds-qti-tri-led.ko
 kernel/drivers/leds/leds-qpnp-flash-v2.ko
 extra/camera-kernel-legacy/camera.ko
-kernel/extra/msm_kgsl_core_legacy.ko
-kernel/extra/msm_adreno_legacy.ko
+extra/graphics-kernel/msm_kgsl.ko
 kernel/drivers/mailbox/qcom-apcs-ipc-mailbox.ko
 kernel/drivers/soc/qcom/smp2p.ko
 kernel/drivers/soc/qcom/smp2p_sleepstate.ko
