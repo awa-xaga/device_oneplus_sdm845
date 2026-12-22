@@ -65,6 +65,9 @@ kernel/extra/msm_drm.ko
 kernel/drivers/soc/qcom/mdt_loader.ko
 kernel/drivers/soc/qcom/qcom_aoss.ko
 kernel/drivers/soc/qcom/cx_ipeak.ko
+kernel/drivers/soc/qcom/qpnp-pbs.ko
+kernel/drivers/pwm/pwm-qti-lpg.ko
+kernel/drivers/leds/leds-qti-tri-led.ko
 kernel/drivers/leds/leds-qpnp-flash-v2.ko
 extra/camera-kernel-legacy/camera.ko
 kernel/extra/msm_kgsl_core_legacy.ko
