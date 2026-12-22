@@ -30,6 +30,7 @@ kernel/drivers/soc/qcom/project_info.ko
 kernel/drivers/interconnect/qcom/icc-rpmh.ko
 kernel/drivers/interconnect/qcom/qnoc-sdm845.ko
 kernel/drivers/i2c/busses/i2c-msm-geni.ko
+extra/platform-drivers/drivers/nfc/nq-nci.ko
 kernel/drivers/iommu/iommu-logger.ko
 kernel/drivers/soc/qcom/secure_buffer.ko
 kernel/drivers/iommu/qcom_iommu_util.ko
