@@ -119,6 +119,7 @@ kernel/drivers/dma/qcom/bam_dma.ko
 kernel/drivers/slimbus/slimbus.ko
 kernel/drivers/base/regmap/regmap-slimbus.ko
 kernel/drivers/slimbus/slim-qcom-ngd-ctrl.ko
+extra/audio-kernel-legacy/btfm_slim_dlkm.ko
 kernel/sound/soc/codecs/snd-soc-max98927.ko
 kernel/sound/soc/codecs/snd-soc-tfa98xx.ko
 kernel/drivers/soc/qcom/fsa4480-i2c.ko
