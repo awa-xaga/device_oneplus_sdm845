@@ -37,17 +37,19 @@ EXT_MODULES_MAKEFILE=${ROOT_DIR}/vendor/qcom/opensource/platform-drivers/ext_mod
 # blindly load every built .ko into ramdisk.
 MODULES_LIST=${ROOT_DIR}/device/oneplus/sdm845/modules.load
 
-# Standalone device-tree build (physical DTBO partition is erased)
+# Standalone device-tree build with separate base DTB and DTBO image
 DTSTREE_DIR=vendor/qcom/proprietary/kernel-devicetree
 PLATFORM_INC_DIR=vendor/qcom/opensource/platform-drivers/include
 VIDEO_INC_DIR=vendor/qcom/opensource/video-drivers-legacy/include
 CAMERA_INC_DIR=vendor/qcom/opensource/camera-kernel-legacy
+CAMERA_DT_INC_DIR=vendor/qcom/opensource/camera-kernel
 
 EXTRA_CMDS="${EXTRA_CMDS:+${EXTRA_CMDS} && }build_sdm845_standalone_dt && pack_sdm845_boot_img"
 
 function build_sdm845_standalone_dt() {
   local dt_out="${OUT_DIR}/dtstree"
-  local fdtoverlay="${OUT_DIR}/scripts/dtc/fdtoverlay"
+  local mkdtboimg="${ROOT_DIR}/build/kernel/build-tools/path/linux-x86/mkdtboimg.py"
+  local dtbo_size=8388608
   rm -rf "${dt_out}"
   mkdir -p "${dt_out}/qcom"
   cp -a "${ROOT_DIR}/${DTSTREE_DIR}/Makefile" "${dt_out}/Makefile"
@@ -55,7 +57,7 @@ function build_sdm845_standalone_dt() {
   cp -a "${ROOT_DIR}/${DTSTREE_DIR}/qcom/"*.dts* "${dt_out}/qcom/"
   make -C "${ROOT_DIR}/${KERNEL_DIR}" O="${OUT_DIR}" ARCH=arm64 LLVM=1 \
     dtstree="${dt_out}" \
-    DTC_INCLUDE="${ROOT_DIR}/${PLATFORM_INC_DIR}/platform ${ROOT_DIR}/${PLATFORM_INC_DIR} ${ROOT_DIR}/${KERNEL_DIR}/scripts/dtc/include-prefixes ${ROOT_DIR}/${VIDEO_INC_DIR} ${ROOT_DIR}/${CAMERA_INC_DIR}" \
+    DTC_INCLUDE="${ROOT_DIR}/${PLATFORM_INC_DIR}/platform ${ROOT_DIR}/${PLATFORM_INC_DIR} ${ROOT_DIR}/${KERNEL_DIR}/scripts/dtc/include-prefixes ${ROOT_DIR}/${VIDEO_INC_DIR} ${ROOT_DIR}/${CAMERA_INC_DIR} ${ROOT_DIR}/${CAMERA_DT_INC_DIR}" \
     dtbs
   for dev in enchilada fajita; do
     local base="sdm845-oneplus-${dev}"
@@ -63,13 +65,16 @@ function build_sdm845_standalone_dt() {
       cp -a "${dt_out}/qcom/${base}.dtb" "${DIST_DIR}/"
       if [ -f "${dt_out}/qcom/${base}-overlay.dtbo" ]; then
         cp -a "${dt_out}/qcom/${base}-overlay.dtbo" "${DIST_DIR}/"
-        "${fdtoverlay}" \
-          -i "${dt_out}/qcom/${base}.dtb" \
-          -o "${DIST_DIR}/${base}-merged.dtb" \
-          "${dt_out}/qcom/${base}-overlay.dtbo"
       fi
     fi
   done
+  local overlay="${DIST_DIR}/${SDM845_DTB_BASENAME}-overlay.dtbo"
+  if [ -f "${overlay}" ]; then
+    python3 "${mkdtboimg}" create "${DIST_DIR}/dtbo.img" \
+      --page_size=4096 "${overlay}"
+    truncate -s "${dtbo_size}" "${DIST_DIR}/dtbo.img"
+    sha256sum "${DIST_DIR}/dtbo.img" > "${DIST_DIR}/dtbo.img.sha256"
+  fi
   cp -a "${MODULES_LIST}" "${DIST_DIR}/modules.load"
 }
 
@@ -79,9 +84,10 @@ function pack_sdm845_boot_img() {
     echo "SDM845_BASE_BOOT_IMG not set; skipping 64 MiB ${SDM845_DEVICE} boot.img packing."
     return 0
   fi
-  local dtb="${DIST_DIR}/${SDM845_DTB_BASENAME}-merged.dtb"
+  local dtb="${DIST_DIR}/${SDM845_DTB_BASENAME}.dtb"
   if [ ! -f "${dtb}" ]; then
-    dtb="${DIST_DIR}/${SDM845_DTB_BASENAME}.dtb"
+    echo "ERROR: missing base DTB ${dtb}" >&2
+    return 1
   fi
   local unpack="${ROOT_DIR}/tools/mkbootimg/unpack_bootimg.py"
   local mkboot="${ROOT_DIR}/tools/mkbootimg/mkbootimg.py"
@@ -112,5 +118,5 @@ function pack_sdm845_boot_img() {
   fi
   truncate -s 67108864 "${DIST_DIR}/boot.img"
   sha256sum "${DIST_DIR}/boot.img" > "${DIST_DIR}/boot.img.sha256"
-  echo "Packed 64 MiB ${SDM845_DEVICE} boot.img (${dtb}): $(cat "${DIST_DIR}/boot.img.sha256")"
+  echo "Packed 64 MiB ${SDM845_DEVICE} boot.img (${dtb}, separate dtbo.img): $(cat "${DIST_DIR}/boot.img.sha256")"
 }
