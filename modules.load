@@ -45,6 +45,11 @@ kernel/drivers/scsi/ufs/ufs_qcom.ko
 kernel/drivers/nvmem/nvmem_qfprom.ko
 kernel/drivers/phy/qualcomm/phy-qcom-qusb2.ko
 kernel/drivers/iio/adc/qcom-rradc.ko
+kernel/drivers/iio/adc/qcom-vadc-common.ko
+kernel/drivers/iio/adc/qcom-spmi-adc5.ko
+kernel/drivers/thermal/qcom/qcom-spmi-adc-tm5.ko
+kernel/drivers/thermal/qcom/qcom-spmi-temp-alarm.ko
+kernel/drivers/thermal/qcom/qcom_tsens.ko
 kernel/drivers/oneplus/msm_drm_notify.ko
 kernel/drivers/oneplus/boot_mode.ko
 kernel/drivers/power/supply/qcom/oneplus_fastchg.ko
