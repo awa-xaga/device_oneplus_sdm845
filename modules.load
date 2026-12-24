@@ -16,6 +16,8 @@ kernel/drivers/pinctrl/qcom/pinctrl-msm.ko
 kernel/drivers/pinctrl/qcom/pinctrl-sdm845.ko
 kernel/drivers/soc/qcom/cmd-db.ko
 kernel/drivers/soc/qcom/qcom_rpmh.ko
+kernel/drivers/soc/qcom/lpm_suspend.ko
+kernel/drivers/soc/qcom/system_pm.ko
 kernel/drivers/clk/qcom/clk-rpmh.ko
 kernel/drivers/soc/qcom/rpmhpd.ko
 kernel/drivers/clk/qcom/gdsc-regulator.ko
